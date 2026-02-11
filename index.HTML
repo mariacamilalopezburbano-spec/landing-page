@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuentra tu tienda JLC | JLC Electronics</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header">
+<div class="container">
+<div class="header-content">
+<div class="logo">
+<svg width="120" height="40" viewBox="0 0 120 40">
+<text x="0" y="30" font-family="Poppins" font-size="32" font-weight="700" fill="#0066CC">JLC</text>
+</svg>
+</div>
+<nav class="nav">
+<a href="https://jlc-electronics.com" class="nav-link">Inicio</a>
+<a href="https://jlc-electronics.com/nueva-tienda/" class="nav-link">Catálogo</a>
+<a href="https://jlc-electronics.com/encuentra-tu-tienda/" class="nav-link active">Tiendas</a>
+</nav>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1 class="hero-title">Encuentra tu tienda <span class="highlight">JLC</span></h1>
+<p class="hero-subtitle">Descubre la tienda más cercana a ti en toda Colombia</p>
+</div>
+</section>
+<section class="carousel-section">
+    <div class="container">
+        <h2 class="section-title">Nuestros Destacados</h2>
+        <div class="carousel-viewport">
+            <div class="carousel-track">
+                <div class="product-card">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-icon"></div>
+                    <h3>Smart TV 55" 4K</h3>
+                    <p class="product-price">$1.890.000</p>
+                    <a href="https://jlc-electronics.com/product/televisor-led-jlc-55-smart-google-tv-uhd-jlc-55a71sgo/" class="btn-shine"> 
+                    Ver Detalle
+                    </a>
+                    
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"></div>
+                    <h3>Air Fryer Pro</h3>
+                    <p class="product-price">$350.000</p>
+                    <a href="https://jlc-electronics.com/product/freidora-de-aire-jlc-2-8l-antiadherente-60min-200c-jlc-af9105/" class="btn-shine"> 
+                    Ver Detalle
+                    </a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"></div>
+                    <h3>Torre de Sonido</h3>
+                    <p class="product-price">$520.000</p>
+                    <a href="https://jlc-electronics.com/product/parlante-jlc-900w-rms-jlc-15maxsd/" class="btn-shine"> 
+                    Ver Detalle
+                    </a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"></div>
+                    <h3>Nevera No Frost</h3>
+                    <p class="product-price">$2.150.000</p>
+                    <a href="https://jlc-electronics.com/product/nevecon-jlc-no-frost-inverter-460-litros-jlc-460nvnf/" class="btn-shine"> 
+                    Ver Detalle
+                    </a>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-icon"> </div>
+                    <h3>Smart TV 55" 4K</h3>
+                    <p class="product-price">$1.890.000</p>
+                     <a href="https://jlc-electronics.com/product/televisor-led-jlc-55-smart-google-tv-uhd-jlc-55a71sgo/" class="btn-shine"> 
+                    Ver Detalle
+                    </a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"></div>
+                    <h3>Air Fryer Pro</h3>
+                    <p class="product-price">$350.000</p>
+                   <a href="https://jlc-electronics.com/product/freidora-de-aire-jlc-2-8l-antiadherente-60min-200c-jlc-af9105/" class="btn-shine"> 
+                    Ver Detalle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<main class="main-content">
+<div class="container">
+
+<div class="search-section">
+<div class="search-box">
+<input type="text" id="citySearch" class="search-input"
+placeholder="Busca tu ciudad (ej: Bogotá, Medellín, Cali...)">
+</div>
+<div id="suggestions" class="suggestions"></div>
+</div>
+
+<div class="results-container">
+<div class="store-info-card" id="storeInfo" style="display: none;">
+<div class="store-badge">Tienda más cercana</div>
+<h2 class="store-name" id="storeName"></h2>
+
+<div class="store-details">
+<div class="detail-item"><span id="storeAddress"></span></div>
+<div class="detail-item"><span id="storePhone"></span></div>
+<div class="detail-item"><span id="storeHours"></span></div>
+</div>
+
+<button class="directions-btn" id="directionsBtn">
+Cómo llegar
+</button>
+
+</div>
+</div>
+
+<div class="all-stores-section">
+<h2 class="section-title">Todas nuestras tiendas</h2>
+<div class="stores-grid" id="storesGrid"></div>
+</div>
+
+</div>
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-content">
+<div class="footer-section">
+<h3>JLC Electronics</h3>
+<p>Marca Colombiana de electrodomésticos al mejor precio</p>
+</div>
+<div class="footer-section">
+<h4>Contacto</h4>
+<p>Línea Gratuita: 018000910165</p>
+<p>WhatsApp: (+57) 311 7148166</p>
+<p>servicioalcliente@jlc-electronics.com</p>
+<div class="footer-section"> <h4>Síguenos</h4> <div class="social-links"> <a href="https://www.facebook.com/jlccol" target="_blank">Facebook</a> <a href="https://www.instagram.com/jlc_co" target="_blank">Instagram</a> </div> </div> </div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2025 JL&RB SAS – Todos los derechos reservados</p>
+</div>
+</div>
+</footer>
+    <script>
+        // Base de datos de tiendas JLC en Colombia
+        const stores = [
+            {
+                id: 1,
+                name: "JLC Bogotá Centro",
+                city: "Bogotá",
+                address: "Cra 13 No. 27-00 Piso 1 y 3, Bogotá D.C",
+                phone: "018000910165",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 4.6097,
+                lng: -74.0817
+            },
+            {
+                id: 2,
+                name: "JLC Medellín",
+                city: "Medellín",
+                address: "Calle 52 No. 43-32, Medellín, Antioquia",
+                phone: "(604) 444-5566",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 6.2442,
+                lng: -75.5812
+            },
+            {
+                id: 3,
+                name: "JLC Cali",
+                city: "Cali",
+                address: "Av. 5ta No. 23-45, Cali, Valle del Cauca",
+                phone: "(602) 333-4455",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 3.4516,
+                lng: -76.5320
+            },
+            {
+                id: 4,
+                name: "JLC Barranquilla",
+                city: "Barranquilla",
+                address: "Calle 72 No. 54-83, Barranquilla, Atlántico",
+                phone: "(605) 222-3344",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 10.9685,
+                lng: -74.7813
+            },
+            {
+                id: 5,
+                name: "JLC Cartagena",
+                city: "Cartagena",
+                address: "Av. Pedro de Heredia No. 31-20, Cartagena, Bolívar",
+                phone: "(605) 666-7788",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 10.3910,
+                lng: -75.4794
+            },
+            {
+                id: 6,
+                name: "JLC Bucaramanga",
+                city: "Bucaramanga",
+                address: "Calle 36 No. 31-45, Bucaramanga, Santander",
+                phone: "(607) 555-6677",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 7.1193,
+                lng: -73.1227
+            },
+            {
+                id: 7,
+                name: "JLC Pereira",
+                city: "Pereira",
+                address: "Carrera 7 No. 20-34, Pereira, Risaralda",
+                phone: "(606) 444-5566",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 4.8087,
+                lng: -75.6906
+            },
+            {
+                id: 8,
+                name: "JLC Manizales",
+                city: "Manizales",
+                address: "Calle 65 No. 23-24, Manizales, Caldas",
+                phone: "(606) 888-9900",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 5.0689,
+                lng: -75.5174
+            },
+            {
+                id: 9,
+                name: "JLC Santa Marta",
+                city: "Santa Marta",
+                address: "Calle 22 No. 3-15, Santa Marta, Magdalena",
+                phone: "(605) 777-8899",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 11.2408,
+                lng: -74.1990
+            },
+            {
+                id: 10,
+                name: "JLC Ibagué",
+                city: "Ibagué",
+                address: "Carrera 3 No. 12-41, Ibagué, Tolima",
+                phone: "(608) 333-4455",
+                hours: "Lun - Sáb: 9:00 AM - 7:00 PM",
+                lat: 4.4389,
+                lng: -75.2322
+            }
+        ];
+
+        let map;
+        let markers = [];
+        let selectedStore = null;
+
+        // Inicializar el mapa
+        function initMap() {
+            // Centro de Colombia
+            const colombiaCenter = { lat: 4.5709, lng: -74.2973 };
+            
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: colombiaCenter,
+                zoom: 6,
+                styles: [
+                    {
+                        featureType: "poi",
+                        elementType: "labels",
+                        stylers: [{ visibility: "off" }]
+                    }
+                ]
+            });
+
+            // Agregar marcadores para todas las tiendas
+            stores.forEach(store => {
+                const marker = new google.maps.Marker({
+                    position: { lat: store.lat, lng: store.lng },
+                    map: map,
+                    title: store.name,
+                    icon: {
+                        path: google.maps.SymbolPath.CIRCLE,
+                        scale: 10,
+                        fillColor: "#0066CC",
+                        fillOpacity: 1,
+                        strokeColor: "#ffffff",
+                        strokeWeight: 2
+                    }
+                });
+
+                const infoWindow = new google.maps.InfoWindow({
+                    content: `
+                        <div style="padding: 10px; font-family: 'Poppins', sans-serif;">
+                            <h3 style="margin: 0 0 10px 0; color: #0066CC;">${store.name}</h3>
+                            <p style="margin: 5px 0;"><strong>Dirección:</strong> ${store.address}</p>
+                            <p style="margin: 5px 0;"><strong>Teléfono:</strong> ${store.phone}</p>
+                            <p style="margin: 5px 0;"><strong>Horario:</strong> ${store.hours}</p>
+                        </div>
+                    `
+                });
+
+                marker.addListener('click', () => {
+                    markers.forEach(m => m.infoWindow.close());
+                    infoWindow.open(map, marker);
+                    showStoreInfo(store);
+                });
+
+                markers.push({ marker, infoWindow, store });
+            });
+
+            renderAllStores();
+        }
+
+        // Búsqueda de ciudades
+        const searchInput = document.getElementById('citySearch');
+        const suggestionsDiv = document.getElementById('suggestions');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            if (searchTerm.length === 0) {
+                suggestionsDiv.innerHTML = '';
+                suggestionsDiv.style.display = 'none';
+                return;
+            }
+
+            const cities = [...new Set(stores.map(s => s.city))];
+            const matches = cities.filter(city => 
+                city.toLowerCase().includes(searchTerm)
+            );
+
+            if (matches.length > 0) {
+                suggestionsDiv.innerHTML = matches.map(city => 
+                    `<div class="suggestion-item" data-city="${city}">${city}</div>`
+                ).join('');
+                suggestionsDiv.style.display = 'block';
+
+                // Agregar event listeners a las sugerencias
+                document.querySelectorAll('.suggestion-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const city = item.dataset.city;
+                        searchInput.value = city;
+                        suggestionsDiv.style.display = 'none';
+                        searchCity(city);
+                    });
+                });
+            } else {
+                suggestionsDiv.innerHTML = '<div class="suggestion-item">No se encontraron resultados</div>';
+                suggestionsDiv.style.display = 'block';
+            }
+        });
+
+        // Buscar por Enter
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const city = e.target.value.trim();
+                suggestionsDiv.style.display = 'none';
+                searchCity(city);
+            }
+        });
+
+        // Cerrar sugerencias al hacer click fuera
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-section')) {
+                suggestionsDiv.style.display = 'none';
+            }
+        });
+
+        // Buscar ciudad
+        function searchCity(cityName) {
+            const store = stores.find(s => 
+                s.city.toLowerCase() === cityName.toLowerCase()
+            );
+
+            if (store) {
+                showStoreInfo(store);
+                map.setCenter({ lat: store.lat, lng: store.lng });
+                map.setZoom(13);
+
+                // Abrir el infoWindow del marcador
+                const markerData = markers.find(m => m.store.id === store.id);
+                if (markerData) {
+                    markers.forEach(m => m.infoWindow.close());
+                    markerData.infoWindow.open(map, markerData.marker);
+                }
+
+                // Scroll al mapa
+                document.getElementById('mapContainer').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        // Mostrar información de la tienda
+        function showStoreInfo(store) {
+            selectedStore = store;
+            const storeInfoDiv = document.getElementById('storeInfo');
+            
+            document.getElementById('storeName').textContent = store.name;
+            document.getElementById('storeAddress').textContent = store.address;
+            document.getElementById('storePhone').textContent = store.phone;
+            document.getElementById('storeHours').textContent = store.hours;
+            
+            storeInfoDiv.style.display = 'block';
+            
+            // Actualizar botón de direcciones
+            const directionsBtn = document.getElementById('directionsBtn');
+            directionsBtn.onclick = () => {
+                window.open(`https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}`, '_blank');
+            };
+        }
+
+        // Renderizar todas las tiendas
+        function renderAllStores() {
+            const storesGrid = document.getElementById('storesGrid');
+            
+            storesGrid.innerHTML = stores.map(store => `
+                <div class="store-card" data-store-id="${store.id}">
+                    <div class="store-card-header">
+                        <h3 class="store-card-title">${store.name}</h3>
+                        <span class="store-city-badge">${store.city}</span>
+                    </div>
+                    <div class="store-card-body">
+                        <p class="store-card-address">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="currentColor"/>
+                            </svg>
+                            ${store.address}
+                        </p>
+                        <p class="store-card-phone">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="currentColor"/>
+                            </svg>
+                            ${store.phone}
+                        </p>
+                    </div>
+                    <button class="store-card-btn" onclick="selectStoreFromGrid(${store.id})">
+                        Ver en mapa
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Seleccionar tienda desde la cuadrícula
+        function selectStoreFromGrid(storeId) {
+            const store = stores.find(s => s.id === storeId);
+            if (store) {
+                showStoreInfo(store);
+                map.setCenter({ lat: store.lat, lng: store.lng });
+                map.setZoom(15);
+
+                const markerData = markers.find(m => m.store.id === store.id);
+                if (markerData) {
+                    markers.forEach(m => m.infoWindow.close());
+                    markerData.infoWindow.open(map, markerData.marker);
+                }
+
+                // Scroll al mapa
+                document.getElementById('mapContainer').scrollIntoView({ 
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
